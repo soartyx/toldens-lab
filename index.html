@@ -1,4 +1,4 @@
-DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -7,10 +7,7 @@ DOCTYPE html>
         body {
             margin: 0;
             height: 100vh;
-            background-image: url("backgroundIKT.webp");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             overflow: hidden;
         }
@@ -26,12 +23,11 @@ DOCTYPE html>
             display: flex;
             align-items: center;
             z-index: 100;
-            /* Полупрозрачный фон для лучшей читаемости кнопок */
             background: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
         }
 
         .top-btn {
-            background: rgba(30, 30, 30, 0.9);            
+            background: rgba(30, 30, 30, 0.9);
             color: #fff;
             border: 1px solid #0f0;
             padding: 10px 20px;
@@ -54,7 +50,7 @@ DOCTYPE html>
             transform: translateY(-2px);
         }
 
-        /* --- ЛАБОРАТОРНЫЙ СТОЛ --- */<!
+        /* --- ЛАБОРАТОРНЫЙ СТОЛ --- */
         .table-surface {
             position: fixed;
             bottom: 120px;
@@ -224,25 +220,23 @@ DOCTYPE html>
         /* --- СТРУЯ ЖИДКОСТИ (ОТДЕЛЬНО ОТ КОЛБЫ) --- */
         .pour-stream {
             position: absolute;
-            top: -18px;    /* Начинается чуть выше пробирки */
-            left: 25%;     /* Ровно по центру пробирки */
-            transform: translateX(-50%); /* Идеальное центрирование */
+            top: -18px;
+            left: 25%;
+            transform: translateX(-50%);
             width: 6px;
             height: 0;
             background: linear-gradient(to bottom, rgba(100, 180, 255, 0.9), rgba(100, 180, 255, 0.2));
             border-radius: 0 0 3px 3px;
             opacity: 0;
-            transition: height 0.3s ease 0.5s, opacity 0.2s ease 0.5s; /* Появляется с задержкой после наклона колбы */
+            transition: height 0.3s ease 0.5s, opacity 0.2s ease 0.5s;
             box-shadow: 0 0 8px rgba(100, 180, 255, 0.6);
             z-index: 15;
             pointer-events: none;
         }
-        /* Активируем струю */
         .pour-stream.active {
-            height: 110px; /* Длина струи ровно до дна пробирки */
+            height: 110px;
             opacity: 1;
         }
-
 
         /* --- ВОДЯНАЯ БАНЯ И НАГРЕВАНИЕ --- */
         .water-bath-container {
@@ -381,14 +375,11 @@ DOCTYPE html>
                 } else {
                     document.getElementById(flaskMap[type]).classList.add("used");
                     
-                    // 1. Показываем наклоняющуюся колбу
                     pourAnim.classList.add("active");
-                    // 2. Показываем струю (чуть позже, чтобы колба успела наклониться)
                     streamAnim.classList.add("active");
                     
                     setTimeout(() => {
                         applyChemistry(type, testTube, liquid, logElement);
-                        // Убираем все обратно
                         pourAnim.classList.remove("active");
                         streamAnim.classList.remove("active");
                         isAnimating = false;
@@ -436,9 +427,7 @@ DOCTYPE html>
 </head>
 <body>
 
-    <!-- НОВЫЕ КНОПКИ В ВЕРХНЕМ ЛЕВОМ УГЛУ -->
     <div class="top-bar">
-        <!-- ЗДЕСЬ ВПИШИТЕ СВОИ ПУТИ/ССЫЛКИ В АТРИБУТЫ href -->
         <div style="position: relative; display: inline-block;">
             <button class="top-btn" onclick="this.nextElementSibling.classList.toggle('show')">📋 Инструкция ▾</button>
             <div class="dropdown-content" style="display: none; position: absolute; top: 100%; left: 0; background-color: #1a1a1a; min-width: 200px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5); z-index: 1000; border: 1px solid #0f0; border-radius: 0 0 5px 5px; overflow: hidden;">
@@ -449,7 +438,6 @@ DOCTYPE html>
                 <a href="#" class="dropdown-item" style="color: #eee; padding: 12px 16px; text-decoration: none; display: block;">Нагрейте</a>
             </div>
         </div>
-        <a href="Tasks.docx" class="top-btn">📄 Документ Word</a>
         <a href="https://youtu.be/mYR5hSoufbQ?si=2O1XV9imb2bNeW_M" target="_blank" class="top-btn">▶ YouTube</a>
     </div>
 
@@ -487,7 +475,6 @@ DOCTYPE html>
             <div class="test-tube-container">
                 <div class="stand-clamp"></div>
                 
-                <!-- Колба теперь отдельно -->
                 <div class="virtual-pour">
                     <div class="v-flask-neck"></div>
                     <div class="v-flask-body"></div>
@@ -513,7 +500,6 @@ DOCTYPE html>
     <div class="black-area">
         <div id="log">Начните эксперимент: прилейте AgNO₃</div>
         <div class="controls">
-            <!-- Добавил класс action-btn, чтобы не отключать верхние кнопки -->
             <button class="action-btn" onclick="action('AgNO3')">AgNO₃</button>
             <button class="action-btn" onclick="action('NaOH')">NaOH</button>
             <button class="action-btn" onclick="action('NH3')">NH₃</button>
@@ -522,16 +508,13 @@ DOCTYPE html>
         </div>
     </div>
     <script>
-        // Простой скрипт для переключения видимости меню
         document.addEventListener('click', function(e) {
-            // Закрываем меню, если клик был вне кнопки
             if (!e.target.closest('.top-btn')) {
                 const dropdown = document.querySelector('.dropdown-content');
                 if (dropdown) dropdown.style.display = 'none';
             }
         });
 
-        // Привязываем открытие/закрытие к кнопке (через атрибут onclick в HTML выше)
         document.querySelector('.top-btn').onclick = function() {
             const menu = this.nextElementSibling;
             if (menu.style.display === 'block') {
